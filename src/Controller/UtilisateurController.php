@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Utilisateur;
+use App\Form\UtilisateurType;
+use App\Service\FlashMessageHelperInterface;
+use App\Service\UtilisateurManagerInterface;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+final class UtilisateurController extends AbstractController
+{
+
+
+
+    #[Route('/', name: 'home_page')]
+    public function index(): Response
+    {
+        return $this->render('base.html.twig',);
+    }
+
+
+    #[Route('/inscription', name: 'inscription', methods: ["GET", "POST"])]
+    public function inscription(Request $request, EntityManagerInterface $entityManager, FlashMessageHelperInterface $flashMessageHelper, UtilisateurManagerInterface $utilisateurManager): Response
+    {
+
+        //Déjà connecté...
+        if ($this->isGranted('ROLE_USER')) {
+            return $this->redirectToRoute('home_page');
+        }
+
+        $utilisateur = new Utilisateur();
+        $form = $this->createForm(UtilisateurType::class, $utilisateur, [
+            'method' => 'POST',
+            'action' => $this->generateURL('inscription')
+        ]);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            // À ce stade, le formulaire et ses données sont valides
+            $mdpUtilisateur = $form["plainPassword"]->getData();
+            $photoProfilUtilisateur = $form["fichierPhotoProfil"]->getData();
+            $utilisateurManager->processNewUtilisateur($utilisateur, $mdpUtilisateur, $photoProfilUtilisateur);
+            // L'objet "Exemple" a été mis à jour avec les données, il ne reste plus qu'à le sauvegarder
+            $entityManager->persist($utilisateur);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Inscription réussie !');
+
+
+            //On redirige vers la page suivante
+            return $this->redirectToRoute('home_page');
+        }
+
+        $flashMessageHelper->addFormErrorsAsFlash($form);
+
+        return $this->render('utilisateur/inscription.html.twig', [
+            'formualaireUtilisateur' => $form
+        ]);
+    }
+
+    #[Route('/verif-login', name: 'verif_login', methods: ['GET'])]
+    public function verifLogin(Request $request, EntityManagerInterface $em): \Symfony\Component\HttpFoundation\JsonResponse
+    {
+        $login = $request->query->get('login');
+        $exists = $em->getRepository(Utilisateur::class)->findOneBy(['login' => $login]);
+        return $this->json(['exists' => $exists !== null]);
+    }
+
+    #[Route('/verif-email', name: 'verif_email', methods: ['GET'])]
+    public function verifEmail(Request $request, EntityManagerInterface $em): \Symfony\Component\HttpFoundation\JsonResponse
+    {
+        $email = $request->query->get('email');
+        $exists = $em->getRepository(Utilisateur::class)->findOneBy(['adresseEmail' => $email]);
+        return $this->json(['exists' => $exists !== null]);
+    }
+
+
+}
