@@ -79,5 +79,10 @@ final class UtilisateurController extends AbstractController
         return $this->json(['exists' => $exists !== null]);
     }
 
+    #[Route('/connexion', name: 'connexion', methods: ['GET', 'POST'])]
+    public function connexion() : Response {
+        return $this->render('utilisateur/connexion.html.twig');
+    }
+
 
 }
