@@ -19,7 +19,15 @@ security:
             lazy: true
             provider: app_user_provider
 
-            # activate different ways to authenticate
+            form_login:
+                login_path: connexion
+                check_path: connexion
+                default_target_path: home_page
+                always_use_default_target_path: true
+                enable_csrf: true
+
+
+          # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
 
             # https://symfony.com/doc/current/security/impersonating_user.html
