@@ -21,7 +21,7 @@ final class UtilisateurController extends AbstractController
     #[Route('/', name: 'home_page')]
     public function index(): Response
     {
-        return $this->render('base.html.twig',);
+        return $this->render('accueil.html.twig',);
     }
 
 
@@ -88,5 +88,16 @@ final class UtilisateurController extends AbstractController
         ]);
     }
 
+    #[Route('/utilisateurs/{login}/pagePerso', name: 'pagePerso', methods: ['GET'])]
+    public function pagePerso(?Utilisateur $utilisateur) : Response {
+        if (!isset($utilisateur)) {
+            $this->addFlash('error', 'Utilisateur inexistant');
+            return $this->redirectToRoute('home_page');
+        }
 
+        return $this->render('utilisateur/page_perso.html.twig', [
+            'utilisateur' => $utilisateur
+        ]);
+
+    }
 }
