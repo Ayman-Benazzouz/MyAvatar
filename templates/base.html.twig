@@ -13,6 +13,9 @@
             <a href="{{ path('home_page') }}">Accueil</a>
             <a href="{{ path('inscription') }}">Inscription</a>
             <a href="{{ path('connexion') }}">Connexion</a>
+            <form method="post" action="{{ path('_logout_main') }}">
+                <button id="btn-deconnexion">Déconnexion</button>
+            </form>
         </nav>
     </div>
 </header>
