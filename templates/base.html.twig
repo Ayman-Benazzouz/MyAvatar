@@ -11,8 +11,14 @@
         <a href="{{ path('home_page') }}"><span>Scavatar</span></a>
         <nav>
             <a href="{{ path('home_page') }}">Accueil</a>
-            <a href="{{ path('inscription') }}">Inscription</a>
-
+            {% if not is_granted('ROLE_USER') %}
+                <a href="{{ path('inscription') }}">Inscription</a>
+                <a href="{{ path('connexion') }}">Connexion</a>
+            {% else %}
+                <form method="post" action="{{ path('_logout_main') }}">
+                    <button id="btn-deconnexion">Déconnexion</button>
+                </form>
+            {% endif %}
         </nav>
     </div>
 </header>
