@@ -1,46 +1,148 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>{% block page_title %}Base{% endblock %}</title>
+    <title>{% block page_title %}Scavatar{% endblock %}</title>
     <meta charset="utf-8">
-    <link rel="stylesheet" type="text/css" href="{{ asset('css/styles.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% block stylesheets %}
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        {{ encore_entry_link_tags('app') }}
+    {% endblock %}
 </head>
 <body>
-<header>
-    <div id="titre" class="center">
-        <a href="{{ path('home_page') }}"><span>Scavatar</span></a>
-        <nav>
-            <a href="{{ path('home_page') }}">Accueil</a>
-            {% if not is_granted('ROLE_USER') %}
-                <a href="{{ path('inscription') }}">Inscription</a>
-                <a href="{{ path('connexion') }}">Connexion</a>
-            {% else %}
-                <form method="post" action="{{ path('_logout_main') }}">
-                    <button id="btn-deconnexion">Déconnexion</button>
-                </form>
-            {% endif %}
-        </nav>
+{# Navigation principale #}
+<nav class="navbar is-primary" role="navigation" aria-label="main navigation">
+    <div class="container">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="{{ path('home_page') }}">
+                <span class="title is-4 has-text-white">Scavatar</span>
+            </a>
+
+            {# Burger menu pour mobile #}
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-start">
+                <a href="{{ path('home_page') }}" class="navbar-item">
+                        <span class="icon">
+                            <i class="fas fa-home"></i>
+                        </span>
+                    <span>Accueil</span>
+                </a>
+            </div>
+
+            <div class="navbar-end">
+                {% if not is_granted('ROLE_USER') %}
+                    <a href="{{ path('inscription') }}" class="navbar-item">
+                        <span class="icon">
+                            <i class="fas fa-user-plus"></i>
+                        </span>
+                        <span>Inscription</span>
+                    </a>
+                    <a href="{{ path('connexion') }}" class="navbar-item">
+                        <span class="icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </span>
+                        <span>Connexion</span>
+                    </a>
+                {% else %}
+                    <a href="{{ path('pagePerso', {'login' : app.user.login}) }}" class="navbar-item">
+                        <span class="icon">
+                            <i class="fas fa-user-circle"></i>
+                        </span>
+                        <span>Mon compte</span>
+                    </a>
+                    <div class="navbar-item">
+                        <form method="post" action="{{ path('_logout_main') }}">
+                            <button class="button is-light">
+                                    <span class="icon">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                    </span>
+                                <span>Déconnexion</span>
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
     </div>
-</header>
-<div id="flashes-container">
-    <!-- Boucle, pour chaque message du type "success" -->
-    {% for flashMsg in app.flashes('success') %}
-        <span class="flashes flashes-success">{{ flashMsg }}</span>
-    {% endfor %}
-    <!-- Fin boucle -->
-    <!-- Boucle, pour chaque message du type "error" -->
-    {% for flashMsg in app.flashes('error') %}
-        <span class="flashes flashes-error">{{ flashMsg }}</span>
-    {% endfor %}
-    <!-- Fin boucle -->
-</div>
-<main id="the-feed-main">
+</nav>
+
+{# Messages flash #}
+{% if app.flashes('success')|length > 0 or app.flashes('error')|length > 0 %}
+    <div class="container mt-4">
+        {# Messages de succès #}
+        {% for flashMsg in app.flashes('success') %}
+            <div class="notification is-success is-light">
+                <button class="delete"></button>
+                <span class="icon">
+                        <i class="fas fa-check-circle"></i>
+                    </span>
+                {{ flashMsg }}
+            </div>
+        {% endfor %}
+
+        {# Messages d'erreur #}
+        {% for flashMsg in app.flashes('error') %}
+            <div class="notification is-danger is-light">
+                <button class="delete"></button>
+                <span class="icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </span>
+                {{ flashMsg }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{# Contenu principal #}
+<main>
     {% block page_content %}
     {% endblock %}
 </main>
 
-</body>
-</html>
+{# Footer optionnel #}
+<footer class="footer mt-6">
+    <div class="content has-text-centered">
+        <p>
+            <strong>Scavatar</strong> - Votre service de gestion d'avatars
+        </p>
+    </div>
+</footer>
 
 {% block javascripts %}
+    {{ encore_entry_script_tags('app') }}
+
+    {# Script pour le burger menu mobile #}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Gestion du burger menu
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+            $navbarBurgers.forEach(el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+
+            // Gestion des boutons delete pour fermer les notifications
+            (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
+                const $notification = $delete.parentNode;
+                $delete.addEventListener('click', () => {
+                    $notification.parentNode.removeChild($notification);
+                });
+            });
+        });
+    </script>
 {% endblock %}
+</body>
+</html>
