@@ -14,6 +14,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 final class UtilisateurController extends AbstractController
 {
@@ -103,5 +104,14 @@ final class UtilisateurController extends AbstractController
             'utilisateur' => $utilisateur
         ]);
 
+    }
+
+    #[IsGranted(attribute: new Expression("is_granted('ROLE_USER') and subject.getLogin() == user.getLogin()"), subject: "utilisateur")]
+    #[Route('/utilisateurs/{login}/visibility', name: 'changeProfilVisibility', options: ['expose' => true], methods: ['PATCH'])]
+    public function changeProfilVisiblity(Utilisateur $utilisateur, EntityManagerInterface $entityManager) : Response {
+        $utilisateur->setHiddenProfile(!$utilisateur->isHiddenProfile());
+        $entityManager->flush();
+
+        return new JsonResponse(['hiddenProfile' => $utilisateur->isHiddenProfile()], Response::HTTP_OK);
     }
 }
