@@ -10,5 +10,5 @@ interface UtilisateurManagerInterface
     /**
      * Réalise toutes les opérations nécessaires avant l'enregistrement en base d'un nouvel utilisateur, après soumissions du formulaire (hachage du mot de passe, sauvegarde de la photo de profil...)
      */
-    public function processNewUtilisateur(Utilisateur $utilisateur, ?string $plainPassword, ?UploadedFile $fichierPhotoProfil): void;
+    public function processNewUtilisateur(Utilisateur $utilisateur, ?string $plainPassword, ?string $plainEmail, ?UploadedFile $fichierPhotoProfil): void;
 }

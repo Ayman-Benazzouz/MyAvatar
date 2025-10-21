@@ -28,6 +28,11 @@ class UtilisateurManager implements UtilisateurManagerInterface
         //On met à jour l'attribut "password" de l'utilisateur
     }
 
+    private function hashEmail(Utilisateur $user, ?string $emailAdress) : void {
+        $hashed = hash('sha256', $emailAdress);
+        $user->setHashedEmail($hashed);
+    }
+
     /**
      * Sauvegarde l'image de profil dans le dossier de destination puis affecte son nom au champ correspondant dans la classe de l'utilisateur
      */
@@ -47,10 +52,11 @@ class UtilisateurManager implements UtilisateurManagerInterface
     /**
      * Réalise toutes les opérations nécessaires avant l'enregistrement en base d'un nouvel utilisateur, après soumissions du formulaire (hachage du mot de passe, sauvegarde de la photo de profil...)
      */
-    public function processNewUtilisateur(Utilisateur $utilisateur, ?string $plainPassword, ?UploadedFile $fichierPhotoProfil) : void {
+    public function processNewUtilisateur(Utilisateur $utilisateur, ?string $plainPassword, ?string $plainEmail, ?UploadedFile $fichierPhotoProfil) : void {
         //On chiffre le mot de passe
         //On sauvegarde (et on déplace) l'image de profil
         $this->chiffrerMotDePasse($utilisateur, $plainPassword);
+        $this->hashEmail($utilisateur, $plainEmail);
         $this->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
     }
 
