@@ -48,6 +48,9 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $nomPhotoProfil = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $hashedEmail = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -138,6 +141,18 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setNomPhotoProfil(?string $nomPhotoProfil): static
     {
         $this->nomPhotoProfil = $nomPhotoProfil;
+
+        return $this;
+    }
+
+    public function getHashedEmail(): ?string
+    {
+        return $this->hashedEmail;
+    }
+
+    public function setHashedEmail(string $hashedEmail): static
+    {
+        $this->hashedEmail = $hashedEmail;
 
         return $this;
     }
