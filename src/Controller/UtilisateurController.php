@@ -12,6 +12,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use Symfony\Component\ExpressionLanguage\Expression;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class UtilisateurController extends AbstractController
 {
@@ -44,8 +46,9 @@ final class UtilisateurController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             // À ce stade, le formulaire et ses données sont valides
             $mdpUtilisateur = $form["plainPassword"]->getData();
+            $userEmail = $form["adresseEmail"]->getData();
             $photoProfilUtilisateur = $form["fichierPhotoProfil"]->getData();
-            $utilisateurManager->processNewUtilisateur($utilisateur, $mdpUtilisateur, $photoProfilUtilisateur);
+            $utilisateurManager->processNewUtilisateur($utilisateur, $mdpUtilisateur, $userEmail, $photoProfilUtilisateur);
             // L'objet "Exemple" a été mis à jour avec les données, il ne reste plus qu'à le sauvegarder
             $entityManager->persist($utilisateur);
             $entityManager->flush();
@@ -82,19 +85,20 @@ final class UtilisateurController extends AbstractController
 
     #[Route('/connexion', name: 'connexion', methods: ['GET', 'POST'])]
     public function connexion(AuthenticationUtils $authenticationUtils) : Response {
+        //Déjà connecté...
+        if ($this->isGranted('ROLE_USER')) {
+            return $this->redirectToRoute('home_page');
+        }
+
         $lastUsername = $authenticationUtils->getLastUsername();
         return $this->render('utilisateur/connexion.html.twig', [
             'lastUsername' => $lastUsername
         ]);
     }
 
+    #[IsGranted(attribute: new Expression("is_granted('ROLE_USER') and subject.getLogin() == user.getLogin()"), subject: "utilisateur")]
     #[Route('/utilisateurs/{login}/pagePerso', name: 'pagePerso', methods: ['GET'])]
-    public function pagePerso(?Utilisateur $utilisateur) : Response {
-        if (!isset($utilisateur)) {
-            $this->addFlash('error', 'Utilisateur inexistant');
-            return $this->redirectToRoute('home_page');
-        }
-
+    public function pagePerso(Utilisateur $utilisateur) : Response {
         return $this->render('utilisateur/page_perso.html.twig', [
             'utilisateur' => $utilisateur
         ]);
