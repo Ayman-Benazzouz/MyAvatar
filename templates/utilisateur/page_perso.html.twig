@@ -2,6 +2,10 @@
 
 {% block page_title %}Page de {{ utilisateur.login }}{% endblock %}
 
+{% block js_files %}
+    <script defer type="text/javascript" src="{{ asset("js/profileVisibility.js") }}"></script>
+{% endblock %}
+
 {% block page_content %}
     <section class="section">
         <div class="container">
@@ -15,15 +19,17 @@
                     </div>
 
                     {# Carte principale du profil #}
-                    <div class="box has-text-centered">
-                        <figure class="image is-128x128 is-inline-block mb-4">
-                            <a href="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}">
-                                <img class="is-rounded avatar-image"
-                                     src="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}"
-                                     alt="Photo de profil de {{ utilisateur.login }}">
-                            </a>
-                        </figure>
-                    </div>
+                    {% if not utilisateur.hiddenProfile %}
+                        <div class="box has-text-centered">
+                            <figure class="image is-128x128 is-inline-block mb-4">
+                                <a href="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}">
+                                    <img class="is-rounded avatar-image"
+                                         src="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}"
+                                         alt="Photo de profil de {{ utilisateur.login }}">
+                                </a>
+                            </figure>
+                        </div>
+                    {% endif %}
 
                     {# Actions disponibles #}
                     <div class="columns is-multiline mt-5">
@@ -68,10 +74,19 @@
                                     </div>
                                     <div class="content mt-3">
                                         <p>Contrôlez la visibilité de votre avatar sur le web.</p>
-                                        <a href="#" class="button is-info is-fullwidth mt-3">
+                                        <button id="toggle-visibility-btn"
+                                           data-login="{{ utilisateur.login }}"
+                                           data-hidden="{{ utilisateur.hiddenProfile ? 'true' : 'false' }}"
+                                           class="button is-info is-fullwidth mt-3">
                                             <span class="icon"><i class="fas fa-eye-slash"></i></span>
-                                            <span>Paramétrer</span>
-                                        </a>
+                                            <span id="visibility-text">
+                                                {% if utilisateur.hiddenProfile %}
+                                                    Profil masqué
+                                                {% else %}
+                                                    Profil visible
+                                                {% endif %}
+                                            </span>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
