@@ -4,42 +4,27 @@
 
 {% block page_content %}
     {# Section Hero #}
-    <section class="hero is-primary is-medium">
+    <section class="hero is-medium has-text-centered">
         <div class="hero-body">
-            <div class="container has-text-centered">
-                <h1 class="title is-1">
-                <span class="icon is-large">
-                    <i class="fas fa-user-circle fa-3x"></i>
-                </span>
-                </h1>
-                <h1 class="title is-1">
-                    Bienvenue sur Scavatar
-                </h1>
-                <p class="subtitle is-3">
-                    Votre avatar universel, partout sur le web
+            <div class="container">
+                <h1 class="title is-1 mb-4 has-text-weight-bold">Scavatar</h1>
+                <p class="subtitle is-4 mb-6">
+                    Votre avatar universel, simple, moderne et partout sur le web.
                 </p>
-                <p class="subtitle is-5">
-                    Créez votre photo de profil unique et retrouvez-la sur tous vos sites préférés
-                </p>
-                <div class="buttons is-centered mt-5">
+
+                <div class="buttons is-centered">
                     {% if not is_granted('ROLE_USER') %}
-                        <a href="{{ path('inscription') }}" class="button is-light is-large">
-                        <span class="icon">
-                            <i class="fas fa-user-plus"></i>
-                        </span>
-                            <span>Créer mon compte</span>
+                        <a href="{{ path('inscription') }}" class="button is-dark is-medium">
+                            <span class="icon"><i class="fas fa-user-plus"></i></span>
+                            <span>Créer un compte</span>
                         </a>
-                        <a href="{{ path('connexion') }}" class="button is-light is-outlined is-large">
-                        <span class="icon">
-                            <i class="fas fa-sign-in-alt"></i>
-                        </span>
+                        <a href="{{ path('connexion') }}" class="button is-light is-medium">
+                            <span class="icon"><i class="fas fa-sign-in-alt"></i></span>
                             <span>Se connecter</span>
                         </a>
                     {% else %}
-                        <a href="{{ path('pagePerso', {'login' : app.user.login}) }}" class="button is-light is-large">
-                        <span class="icon">
-                            <i class="fas fa-user-circle"></i>
-                        </span>
+                        <a href="{{ path('pagePerso', {'login' : app.user.login}) }}" class="button is-dark is-medium">
+                            <span class="icon"><i class="fas fa-user-circle"></i></span>
                             <span>Accéder à mon profil</span>
                         </a>
                     {% endif %}
@@ -48,144 +33,79 @@
         </div>
     </section>
 
+    <div class="divider"></div>
+
     {# Section Comment ça marche #}
     <section class="section">
         <div class="container">
-            <h2 class="title is-2 has-text-centered mb-6">Comment ça marche ?</h2>
+            <h2 class="title is-3 has-text-centered mb-6">Comment ça marche ?</h2>
 
-            <div class="columns is-centered">
-                <div class="column is-10">
-                    <div class="columns is-multiline">
-                        {# Étape 1 #}
-                        <div class="column is-4">
-                            <div class="card has-text-centered" style="height: 100%;">
-                                <div class="card-content">
-                                    <div class="mb-4">
-                                    <span class="icon is-large has-text-primary">
-                                        <i class="fas fa-user-plus fa-3x"></i>
-                                    </span>
-                                    </div>
-                                    <p class="title is-4">1. Inscrivez-vous</p>
-                                    <p class="content">
-                                        Créez votre compte gratuitement avec votre adresse email en quelques secondes
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+            <div class="columns is-centered is-variable is-6">
+                {% set steps = [
+                    {'icon': 'fa-user-plus', 'title': 'Inscrivez-vous', 'desc': 'Créez votre compte gratuitement en quelques secondes.'},
+                    {'icon': 'fa-image', 'title': 'Ajoutez votre photo', 'desc': 'Téléchargez et personnalisez votre avatar.'},
+                    {'icon': 'fa-globe', 'title': 'Utilisez-le partout', 'desc': 'Votre avatar apparaît automatiquement sur les sites compatibles.'}
+                ] %}
 
-                        {# Étape 2 #}
-                        <div class="column is-4">
-                            <div class="card has-text-centered" style="height: 100%;">
-                                <div class="card-content">
-                                    <div class="mb-4">
-                                    <span class="icon is-large has-text-info">
-                                        <i class="fas fa-image fa-3x"></i>
-                                    </span>
-                                    </div>
-                                    <p class="title is-4">2. Ajoutez votre photo</p>
-                                    <p class="content">
-                                        Téléchargez votre photo de profil et personnalisez votre avatar
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {# Étape 3 #}
-                        <div class="column is-4">
-                            <div class="card has-text-centered" style="height: 100%;">
-                                <div class="card-content">
-                                    <div class="mb-4">
-                                    <span class="icon is-large has-text-success">
-                                        <i class="fas fa-globe fa-3x"></i>
-                                    </span>
-                                    </div>
-                                    <p class="title is-4">3. Utilisez partout</p>
-                                    <p class="content">
-                                        Votre avatar apparaît automatiquement sur tous les sites compatibles
-                                    </p>
-                                </div>
-                            </div>
+                {% for step in steps %}
+                    <div class="column is-4">
+                        <div class="card has-text-centered p-5">
+                            <span class="icon is-large mb-4">
+                                <i class="fas {{ step.icon }} fa-2x"></i>
+                            </span>
+                            <h3 class="title is-5">{{ step.title }}</h3>
+                            <p class="has-text-grey-light mt-3">{{ step.desc }}</p>
                         </div>
                     </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
+
+    <div class="divider"></div>
 
     {# Section Fonctionnalités #}
-    <section class="section has-background-light">
+    <section class="section">
         <div class="container">
-            <h2 class="title is-2 has-text-centered has-text-dark mb-6">Pourquoi choisir Scavatar ?</h2>
+            <h2 class="title is-3 has-text-centered mb-6">Pourquoi choisir Scavatar ?</h2>
 
-            <div class="columns is-centered">
-                <div class="column is-8">
-                    <div class="content is-medium">
-                        <div class="box mb-4">
-                            <div class="media">
-                                <div class="media-left">
-                                <span class="icon is-large has-text-primary">
-                                    <i class="fas fa-lock fa-2x"></i>
-                                </span>
-                                </div>
-                                <div class="media-content">
-                                    <p class="title is-5">Sécurisé et privé</p>
-                                    <p>Vos données sont protégées et vous contrôlez la visibilité de votre profil</p>
-                                </div>
-                            </div>
-                        </div>
+            {% set features = [
+                {'icon': 'fa-lock', 'title': 'Sécurisé et privé', 'text': 'Vos données sont protégées et vous gardez le contrôle total.'},
+                {'icon': 'fa-bolt', 'title': 'Simple et rapide', 'text': 'Changez votre photo une seule fois, elle se met à jour partout.'},
+                {'icon': 'fa-check-circle', 'title': 'Gratuit et ouvert', 'text': 'Utilisation libre, sans abonnement ni publicité.'}
+            ] %}
 
-                        <div class="box mb-4">
-                            <div class="media">
-                                <div class="media-left">
-                                <span class="icon is-large has-text-info">
-                                    <i class="fas fa-bolt fa-2x"></i>
-                                </span>
-                                </div>
-                                <div class="media-content">
-                                    <p class="title is-5">Rapide et simple</p>
-                                    <p>Changez votre photo une seule fois, elle se met à jour partout automatiquement</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="box">
-                            <div class="media">
-                                <div class="media-left">
-                                <span class="icon is-large has-text-success">
-                                    <i class="fas fa-check-circle fa-2x"></i>
-                                </span>
-                                </div>
-                                <div class="media-content">
-                                    <p class="title is-5">100% gratuit</p>
-                                    <p>Profitez de toutes les fonctionnalités sans aucun frais</p>
-                                </div>
-                            </div>
+            <div class="columns is-centered is-variable is-6">
+                {% for feature in features %}
+                    <div class="column is-4">
+                        <div class="box p-5 has-text-centered">
+                            <span class="icon is-large mb-4">
+                                <i class="fas {{ feature.icon }} fa-2x"></i>
+                            </span>
+                            <h3 class="title is-5">{{ feature.title }}</h3>
+                            <p class="has-text-grey-light mt-2">{{ feature.text }}</p>
                         </div>
                     </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
 
+    <div class="divider"></div>
+
     {# Section Call to Action #}
-    <section class="section">
+    <section class="section has-text-centered">
         <div class="container">
-            <div class="box has-background-primary">
-                <div class="has-text-centered has-text-white">
-                    <h2 class="title is-3 has-text-white">Prêt à commencer ?</h2>
-                    <p class="subtitle is-5 has-text-white mb-5">
-                        Rejoignez des milliers d'utilisateurs qui utilisent déjà Scavatar
-                    </p>
-                    {% if not is_granted('ROLE_USER') %}
-                        <a href="{{ path('inscription') }}" class="button is-light is-large">
-                        <span class="icon">
-                            <i class="fas fa-rocket"></i>
-                        </span>
-                            <span>Créer mon compte gratuitement</span>
-                        </a>
-                    {% endif %}
-                </div>
-            </div>
+            <h2 class="title is-3 mb-4">Prêt à créer votre avatar ?</h2>
+            <p class="subtitle is-5 has-text-grey-light mb-6">
+                Rejoignez des milliers d'utilisateurs et unifiez votre identité visuelle sur le web.
+            </p>
+            {% if not is_granted('ROLE_USER') %}
+                <a href="{{ path('inscription') }}" class="button is-dark is-medium">
+                    <span class="icon"><i class="fas fa-rocket"></i></span>
+                    <span>Créer mon compte gratuitement</span>
+                </a>
+            {% endif %}
         </div>
     </section>
 {% endblock %}
