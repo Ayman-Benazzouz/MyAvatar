@@ -7,47 +7,44 @@
         <div class="container">
             <div class="columns is-centered">
                 <div class="column is-8">
+
                     {# En-tête avec titre #}
-                    <div class="has-text-centered mb-5">
+                    <div class="has-text-centered mb-6">
                         <h1 class="title is-2">{{ utilisateur.login }}</h1>
                         <p class="subtitle is-5">Gestion de votre profil</p>
                     </div>
 
                     {# Carte principale du profil #}
-                    <div class="box">
-                        <div class="columns is-vcentered">
-                            <div class="column is-narrow">
-                                {# Photo de profil #}
-                                <figure class="image is-128x128">
-                                    <img class="is-rounded" src="{{ utilisateur.nomPhotoProfil ? asset("img/utilisateurs/uploads/" ~ utilisateur.nomPhotoProfil) : asset("img/utilisateurs/anonyme.png") }}" alt="Photo de profil de {{ utilisateur.login }}">
-                                </figure>
-                            </div>
-                        </div>
+                    <div class="box has-text-centered">
+                        <figure class="image is-128x128 is-inline-block mb-4">
+                            <a href="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}">
+                                <img class="is-rounded avatar-image"
+                                     src="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}"
+                                     alt="Photo de profil de {{ utilisateur.login }}">
+                            </a>
+                        </figure>
                     </div>
 
                     {# Actions disponibles #}
-                    <div class="columns is-multiline mt-4">
-                        {# Carte pour changer la photo #}
+                    <div class="columns is-multiline mt-5">
                         <div class="column is-6">
                             <div class="card">
                                 <div class="card-content">
                                     <div class="media">
                                         <div class="media-left">
-                                        <span class="icon is-large has-text-info">
-                                            <i class="fas fa-camera fa-2x"></i>
-                                        </span>
+                                            <span class="icon is-large">
+                                                <i class="fas fa-camera fa-2x"></i>
+                                            </span>
                                         </div>
                                         <div class="media-content">
-                                            <p class="title is-5">Photo de profil</p>
-                                            <p class="subtitle is-6">Modifiez votre avatar</p>
+                                            <p class="title is-5 has-text-white">Photo de profil</p>
+                                            <p class="subtitle is-6 has-text-grey-light">Modifiez votre avatar</p>
                                         </div>
                                     </div>
-                                    <div class="content">
+                                    <div class="content mt-3">
                                         <p>Votre photo de profil est synchronisée avec Scavatar.</p>
-                                        <a href="" class="button is-info is-fullwidth">
-                                        <span class="icon">
-                                            <i class="fas fa-edit"></i>
-                                        </span>
+                                        <a href="#" class="button is-info is-fullwidth mt-3">
+                                            <span class="icon"><i class="fas fa-edit"></i></span>
                                             <span>Changer la photo</span>
                                         </a>
                                     </div>
@@ -55,20 +52,26 @@
                             </div>
                         </div>
 
-                        {# Carte pour la visibilité #}
                         <div class="column is-6">
                             <div class="card">
                                 <div class="card-content">
                                     <div class="media">
                                         <div class="media-left">
-                                        <span class="icon is-large has-text-warning">
-                                            <i class="fas fa-user-shield fa-2x"></i>
-                                        </span>
+                                            <span class="icon is-large">
+                                                <i class="fas fa-user-shield fa-2x"></i>
+                                            </span>
                                         </div>
                                         <div class="media-content">
-                                            <p class="title is-5">Visibilité</p>
-                                            <p class="subtitle is-6">Gérez votre confidentialité</p>
+                                            <p class="title is-5 has-text-white">Visibilité</p>
+                                            <p class="subtitle is-6 has-text-grey-light">Gérez votre confidentialité</p>
                                         </div>
+                                    </div>
+                                    <div class="content mt-3">
+                                        <p>Contrôlez la visibilité de votre avatar sur le web.</p>
+                                        <a href="#" class="button is-info is-fullwidth mt-3">
+                                            <span class="icon"><i class="fas fa-eye-slash"></i></span>
+                                            <span>Paramétrer</span>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -76,23 +79,24 @@
                     </div>
 
                     {# Informations supplémentaires #}
-                    <div class="box mt-4">
-                        <h2 class="title is-5">Informations du compte</h2>
+                    <div class="box mt-5">
+                        <h2 class="title is-5 mb-4">Informations du compte</h2>
                         <div class="content">
-                            <table class="table is-fullwidth is-striped">
+                            <table class="table is-fullwidth">
                                 <tbody>
                                 <tr>
-                                    <td><strong>Nom d'utilisateur</strong></td>
+                                    <td><strong class="has-text-light">Nom d'utilisateur</strong></td>
                                     <td>{{ utilisateur.login }}</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Adresse email</strong></td>
+                                    <td><strong class="has-text-light">Adresse email</strong></td>
                                     <td>{{ utilisateur.adresseEmail }}</td>
                                 </tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
+
                 </div>
             </div>
         </div>

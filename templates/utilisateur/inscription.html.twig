@@ -1,6 +1,6 @@
 {% extends "base.html.twig" %}
 
-{% block page_title %}Inscription - Scavatar{% endblock %}
+{% block page_title %}Inscription{% endblock %}
 
 {% block page_content %}
     <section class="section">
@@ -10,9 +10,9 @@
 
                     {# En-tête #}
                     <div class="has-text-centered mb-5">
-                    <span class="icon is-large has-text-primary">
-                        <i class="fas fa-user-plus fa-3x"></i>
-                    </span>
+                        <span class="icon is-large">
+                            <i class="fas fa-user-plus fa-3x"></i>
+                        </span>
                         <h1 class="title is-3 mt-3">Inscription</h1>
                         <p class="subtitle is-6">Créez votre compte Scavatar</p>
                     </div>
@@ -28,8 +28,8 @@
                                 <div class="control has-icons-left">
                                     {{ form_widget(formualaireUtilisateur.login, {'attr': {'class': 'input', 'placeholder': 'Votre pseudo'}}) }}
                                     <span class="icon is-small is-left">
-                                    <i class="fas fa-user"></i>
-                                </span>
+                                        <i class="fas fa-user"></i>
+                                    </span>
                                 </div>
                                 <p class="help">Entre 4 et 20 caractères</p>
                                 {{ form_errors(formualaireUtilisateur.login) }}
@@ -41,8 +41,8 @@
                                 <div class="control has-icons-left">
                                     {{ form_widget(formualaireUtilisateur.plainPassword, {'attr': {'class': 'input', 'placeholder': '••••••••'}}) }}
                                     <span class="icon is-small is-left">
-                                    <i class="fas fa-lock"></i>
-                                </span>
+                                        <i class="fas fa-lock"></i>
+                                    </span>
                                 </div>
                                 <p class="help">Entre 8 et 30 caractères, au moins une minuscule, une majuscule et un nombre</p>
                                 {{ form_errors(formualaireUtilisateur.plainPassword) }}
@@ -54,8 +54,8 @@
                                 <div class="control has-icons-left">
                                     {{ form_widget(formualaireUtilisateur.adresseEmail, {'attr': {'class': 'input', 'placeholder': 'exemple@email.com'}}) }}
                                     <span class="icon is-small is-left">
-                                    <i class="fas fa-envelope"></i>
-                                </span>
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
                                 </div>
                                 {{ form_errors(formualaireUtilisateur.adresseEmail) }}
                             </div>
@@ -74,16 +74,16 @@
                                                 }
                                             }) }}
                                             <span class="file-cta">
-                                            <span class="file-icon">
-                                                <i class="fas fa-upload"></i>
+                                                <span class="file-icon">
+                                                    <i class="fas fa-upload"></i>
+                                                </span>
+                                                <span class="file-label">
+                                                    Choisir une image…
+                                                </span>
                                             </span>
-                                            <span class="file-label">
-                                                Choisir une image…
-                                            </span>
-                                        </span>
                                             <span class="file-name" id="file-name">
-                                            Aucun fichier sélectionné
-                                        </span>
+                                                Aucun fichier sélectionné
+                                            </span>
                                         </label>
                                     </div>
                                 </div>
@@ -108,7 +108,7 @@
 
                     {# Lien vers la connexion #}
                     <div class="has-text-centered mt-4">
-                        <p>Vous avez déjà un compte ? <a href="{{ path('connexion') }}">Se connecter</a></p>
+                        <p>Vous avez déjà un compte ? <a href="{{ path('connexion') }}" class="has-text-light">Se connecter</a></p>
                     </div>
 
                 </div>

@@ -1,0 +1,218 @@
+// assets/styles/app.scss
+
+// 1. Import des variables et fonctions Bulma
+@import "~bulma/sass/utilities/initial-variables";
+@import "~bulma/sass/utilities/functions";
+@import "~bulma/sass/utilities/derived-variables"; // IMPORTANT: contient $success, $danger, etc.
+
+// 2. Personnalisation des variables Bulma
+// Couleurs personnalisées
+$black: #0e0e0e;
+$black-bis: #121212;
+$black-ter: #1a1a1a;
+$grey-darker: #2a2a2a;
+$grey-dark: #1f1f1f;
+$grey: #a0a0a0;
+$grey-light: #d1d1d1;
+$white: #ffffff;
+
+// Couleurs primaires
+$primary: #1a1a1a;
+$dark: $black-bis;
+$light: $grey-light;
+
+// Fond et texte par défaut
+$body-background-color: $black;
+$body-color: $grey-light;
+$text: $grey-light;
+$text-strong: $white;
+
+// Typographie
+$family-sans-serif: 'Inter', 'Roboto', sans-serif;
+$title-color: $white;
+$subtitle-color: $grey;
+
+// Navbar
+$navbar-background-color: $black-bis;
+$navbar-item-color: $grey-light;
+$navbar-item-hover-color: $white;
+$navbar-item-hover-background-color: transparent;
+$navbar-dropdown-background-color: $black-ter;
+$navbar-divider-background-color: $grey-dark;
+
+// Cards et Box
+$card-background-color: $black-ter;
+$card-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+$card-header-background-color: $black-bis;
+$box-background-color: $black-ter;
+$box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+
+// Boutons
+$button-background-color: $black-ter;
+$button-border-color: $grey-darker;
+$button-color: $grey-light;
+$button-hover-color: $white;
+
+// Notifications
+$notification-background-color: $black-ter;
+$notification-code-background-color: $black-bis;
+
+// Footer
+$footer-background-color: $black;
+$footer-color: $grey;
+
+// Bordures
+$border: $grey-darker;
+$border-light: $grey-dark;
+
+// Hero
+$hero-body-padding: 6rem 1.5rem;
+
+// Radius
+$radius: 8px;
+$radius-large: 10px;
+
+// 3. Import de tous les composants Bulma
+@import "~bulma/bulma";
+
+// 4. Styles personnalisés supplémentaires
+.navbar {
+  border-bottom: 1px solid $border-light;
+}
+
+.card {
+  border: 1px solid $border;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.box {
+  border: 1px solid $border;
+}
+
+.notification {
+  border: 1px solid $border;
+
+  &.is-success {
+    border-left: 4px solid $success;
+  }
+
+  &.is-danger {
+    border-left: 4px solid $danger;
+  }
+}
+
+.footer {
+  border-top: 1px solid $border-light;
+}
+
+// Divider personnalisé
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: $border-light;
+  margin: 4rem 0;
+}
+
+// Helper pour les icônes
+.icon {
+  color: $grey;
+}
+
+// Styles pour la page profil
+.avatar-image {
+  border: 2px solid #333;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// Table sombre
+.table {
+  background-color: transparent;
+  color: $grey-light;
+
+  td {
+    border-color: $border;
+  }
+
+  strong {
+    color: $grey-light;
+  }
+}
+
+// Bouton info personnalisé
+.button.is-info {
+  background-color: $grey-darker;
+  color: $white;
+  border: 1px solid #333;
+
+  &:hover {
+    background-color: #3a3a3a;
+    border-color: #444;
+  }
+}
+
+// Styles pour les formulaires
+.label {
+  color: $grey-light;
+}
+
+.input,
+.textarea {
+  background-color: $black-ter;
+  border-color: $border;
+  color: $grey-light;
+
+  &::placeholder {
+    color: $grey;
+  }
+
+  &:focus,
+  &:active {
+    border-color: $primary;
+    box-shadow: 0 0 0 0.125em rgba(26, 26, 26, 0.25);
+  }
+}
+
+.checkbox {
+  color: $grey-light;
+}
+
+.help {
+  color: $grey;
+}
+
+// File upload
+.file-cta {
+  background-color: $black-ter;
+  border-color: $border;
+  color: $grey-light;
+
+  &:hover {
+    background-color: $grey-darker;
+    border-color: $border;
+    color: $white;
+  }
+}
+
+.file-name {
+  border-color: $border;
+  background-color: $black-ter;
+  color: $grey;
+}
+
+// Liens dans le texte
+a {
+  color: $grey-light;
+
+  &:hover {
+    color: $white;
+  }
+}

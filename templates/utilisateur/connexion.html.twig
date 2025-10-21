@@ -1,6 +1,6 @@
 {% extends "base.html.twig" %}
 
-{% block page_title %}Connexion - Scavatar{% endblock %}
+{% block page_title %}Connexion{% endblock %}
 
 {% block page_content %}
     <section class="section">
@@ -10,9 +10,9 @@
 
                     {# En-tête #}
                     <div class="has-text-centered mb-5">
-                    <span class="icon is-large has-text-primary">
-                        <i class="fas fa-sign-in-alt fa-3x"></i>
-                    </span>
+                        <span class="icon is-large">
+                            <i class="fas fa-sign-in-alt fa-3x"></i>
+                        </span>
                         <h1 class="title is-3 mt-3">Connexion</h1>
                         <p class="subtitle is-6">Accédez à votre compte Scavatar</p>
                     </div>
@@ -35,8 +35,8 @@
                                             required
                                     />
                                     <span class="icon is-small is-left">
-                                    <i class="fas fa-user"></i>
-                                </span>
+                                        <i class="fas fa-user"></i>
+                                    </span>
                                 </div>
                             </div>
 
@@ -53,26 +53,18 @@
                                             required
                                     />
                                     <span class="icon is-small is-left">
-                                    <i class="fas fa-lock"></i>
-                                </span>
+                                        <i class="fas fa-lock"></i>
+                                    </span>
                                 </div>
-                            </div>
-
-                            {# Option "Se souvenir de moi" (optionnel) #}
-                            <div class="field">
-                                <label class="checkbox">
-                                    <input type="checkbox" name="_remember_me">
-                                    Se souvenir de moi
-                                </label>
                             </div>
 
                             {# Bouton de connexion #}
                             <div class="field">
                                 <div class="control">
                                     <button type="submit" class="button is-primary is-fullwidth">
-                                    <span class="icon">
-                                        <i class="fas fa-sign-in-alt"></i>
-                                    </span>
+                                        <span class="icon">
+                                            <i class="fas fa-sign-in-alt"></i>
+                                        </span>
                                         <span>Se connecter</span>
                                     </button>
                                 </div>
@@ -84,7 +76,7 @@
 
                     {# Lien vers l'inscription #}
                     <div class="has-text-centered mt-4">
-                        <p>Vous n'avez pas encore de compte ? <a href="{{ path('inscription') }}">S'inscrire</a></p>
+                        <p>Vous n'avez pas encore de compte ? <a href="{{ path('inscription') }}" class="has-text-light">S'inscrire</a></p>
                     </div>
 
                 </div>
