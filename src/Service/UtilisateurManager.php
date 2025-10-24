@@ -58,6 +58,7 @@ class UtilisateurManager implements UtilisateurManagerInterface
         $this->chiffrerMotDePasse($utilisateur, $plainPassword);
         $this->hashEmail($utilisateur, $plainEmail);
         $this->sauvegarderPhotoProfil($utilisateur, $fichierPhotoProfil);
+        $utilisateur->setHiddenProfile(false);
     }
 
 }

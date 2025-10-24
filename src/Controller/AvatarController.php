@@ -21,6 +21,11 @@ final class AvatarController extends AbstractController
             return $this->redirectToRoute('home_page');
         }
 
+        if ($user->isHiddenProfile()) {
+            $this->addFlash('error', 'Profil masqué');
+            return $this->redirectToRoute('home_page');
+        }
+
         $avatarPath = $user->getNomPhotoProfil() !== null ? $avatarDirectory . "/" . $user->getNomPhotoProfil() : $avatarDirectory . "/default.png";
 
         if (!file_exists($avatarPath)) {

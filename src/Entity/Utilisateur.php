@@ -51,6 +51,9 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $hashedEmail = null;
 
+    #[ORM\Column]
+    private ?bool $hiddenProfile = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -153,6 +156,18 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setHashedEmail(string $hashedEmail): static
     {
         $this->hashedEmail = $hashedEmail;
+
+        return $this;
+    }
+
+    public function isHiddenProfile(): ?bool
+    {
+        return $this->hiddenProfile;
+    }
+
+    public function setHiddenProfile(bool $hiddenProfile): static
+    {
+        $this->hiddenProfile = $hiddenProfile;
 
         return $this;
     }
