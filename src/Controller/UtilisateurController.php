@@ -10,7 +10,9 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -114,4 +116,28 @@ final class UtilisateurController extends AbstractController
 
         return new JsonResponse(['hiddenProfile' => $utilisateur->isHiddenProfile()], Response::HTTP_OK);
     }
+
+    #[Route('/utilisateurs/{login}/delete', name: 'account_delete_confirmed', methods: ['POST'])]
+    #[IsGranted("ROLE_USER")]
+    public function deleteAccount(Utilisateur $utilisateur, UtilisateurManagerInterface $utilisateurManager, EntityManagerInterface $em, Request $request, TokenStorageInterface $tokenStorage, SessionInterface $session): Response
+    {
+        if (!$this->isCsrfTokenValid('delete-account', $request->request->get('_token'))) {
+            $this->addFlash('error', 'Token CSRF invalide.');
+            return $this->redirectToRoute('pagePerso', ['login' => $utilisateur->getLogin()]);
+        }
+
+        $utilisateurManager->supprimerPhotoProfil($utilisateur);
+
+        $em->remove($utilisateur);
+        $em->flush();
+
+        $tokenStorage->setToken(null);
+        $session->invalidate();
+
+        $this->addFlash('success', 'Votre compte a bien été supprimé, revenez nous voir au plus vite !');
+
+        return $this->redirectToRoute('home_page');
+    }
+
+
 }
