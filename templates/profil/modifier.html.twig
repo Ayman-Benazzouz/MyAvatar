@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block page_title %}Modifier le profil{% endblock %}
+
+{% block page_content %}
+<div class="container mt-6">
+    <div class="columns is-centered">
+        <div class="column is-8">
+            <div class="box">
+                <h1 class="title is-2 has-text-centered mb-6">Modifier le profil</h1>
+                
+                {{ form_start(form, {'attr': {'class': 'form'}}) }}
+                
+                <div class="field">
+                    {{ form_label(form.adresseEmail, null, {'label_attr': {'class': 'label'}}) }}
+                    <div class="control">
+                        {{ form_widget(form.adresseEmail) }}
+                    </div>
+                    {{ form_errors(form.adresseEmail) }}
+                </div>
+
+                <div class="field">
+                    {{ form_label(form.currentPassword, null, {'label_attr': {'class': 'label'}}) }}
+                    <div class="control">
+                        {{ form_widget(form.currentPassword) }}
+                    </div>
+                    {{ form_errors(form.currentPassword) }}
+                </div>
+
+                <div class="field">
+                    {{ form_label(form.newPassword.first, null, {'label_attr': {'class': 'label'}}) }}
+                    <div class="control">
+                        {{ form_widget(form.newPassword.first) }}
+                    </div>
+                    {{ form_errors(form.newPassword.first) }}
+                </div>
+
+                <div class="field">
+                    {{ form_label(form.newPassword.second, null, {'label_attr': {'class': 'label'}}) }}
+                    <div class="control">
+                        {{ form_widget(form.newPassword.second) }}
+                    </div>
+                    {{ form_errors(form.newPassword.second) }}
+                </div>
+
+                <div class="field">
+                    {{ form_label(form.fichierPhotoProfil, null, {'label_attr': {'class': 'label'}}) }}
+                    <div class="file has-name is-fullwidth">
+                        <label class="file-label">
+                            {{ form_widget(form.fichierPhotoProfil, {'attr': {'class': 'file-input'}}) }}
+                            <span class="file-cta">
+                                <span class="file-icon">
+                                    <i class="fas fa-upload"></i>
+                                </span>
+                                <span class="file-label">Choisir une photo...</span>
+                            </span>
+                            <span class="file-name">Aucun fichier sélectionné</span>
+                        </label>
+                    </div>
+                    {{ form_errors(form.fichierPhotoProfil) }}
+                    <p class="help">Formats acceptés: JPG, PNG. Taille maximale: 10MB</p>
+                </div>
+
+                <div class="field">
+                    <div class="control">
+                        {{ form_widget(form.submit) }}
+                    </div>
+                </div>
+
+                {{ form_end(form) }}
+
+                <div class="has-text-centered mt-5">
+                    <a href="{{ path('pagePerso', {'login': app.user.login}) }}" class="button is-light">
+                        <span class="icon">
+                            <i class="fas fa-arrow-left"></i>
+                        </span>
+                        <span>Retour au profil</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Gestion de l'affichage du nom de fichier sélectionné
+    document.addEventListener('DOMContentLoaded', function() {
+        const fileInput = document.querySelector('.file-input');
+        const fileName = document.querySelector('.file-name');
+        
+        if (fileInput && fileName) {
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    fileName.textContent = this.files[0].name;
+                } else {
+                    fileName.textContent = 'Aucun fichier sélectionné';
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
