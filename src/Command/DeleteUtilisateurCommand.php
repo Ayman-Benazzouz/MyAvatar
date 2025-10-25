@@ -3,6 +3,7 @@
 namespace App\Command;
 
 use App\Repository\UtilisateurRepository;
+use App\Service\UtilisateurManagerInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -21,7 +22,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 class DeleteUtilisateurCommand extends Command
 {
     public function __construct( private EntityManagerInterface $em,
-                                 private UtilisateurRepository $utilisateurRepository)
+                                 private UtilisateurRepository $utilisateurRepository,
+                                 private UtilisateurManagerInterface $utilisateurManager)
     {
         parent::__construct();
     }
@@ -51,6 +53,9 @@ class DeleteUtilisateurCommand extends Command
             $output->writeln('<comment>Suppression annulée.</comment>');
             return Command::SUCCESS;
         }
+
+        $this->utilisateurManager->supprimerPhotoProfil($user);
+
 
         $this->em->remove($user);
         $this->em->flush();
