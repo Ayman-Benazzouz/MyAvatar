@@ -2,6 +2,10 @@
 
 {% block page_title %}Modifier le profil{% endblock %}
 
+{% block js_files %}
+    <script defer type="text/javascript" src="{{ asset('js/profil.js') }}"></script>
+{% endblock %}
+
 {% block page_content %}
 <div class="container mt-6">
     <div class="columns is-centered">
@@ -9,7 +13,8 @@
             <div class="box">
                 <h1 class="title is-2 has-text-centered mb-6">Modifier le profil</h1>
                 
-                {{ form_start(form, {'attr': {'class': 'form'}}) }}
+                <div id="profil-form" data-url-email="{{ path('verif_email_profil') }}">
+                    {{ form_start(form, {'attr': {'class': 'form'}}) }}
                 
                 <div class="field">
                     {{ form_label(form.adresseEmail, null, {'label_attr': {'class': 'label'}}) }}
@@ -68,6 +73,7 @@
                 </div>
 
                 {{ form_end(form) }}
+                </div>
 
                 <div class="has-text-centered mt-5">
                     <a href="{{ path('pagePerso', {'login': app.user.login}) }}" class="button is-light">
