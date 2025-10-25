@@ -87,15 +87,51 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/connexion', name: 'connexion', methods: ['GET', 'POST'])]
-    public function connexion(AuthenticationUtils $authenticationUtils) : Response {
-        //Déjà connecté...
+    public function connexion(AuthenticationUtils $authenticationUtils, Request $request): Response {
+        // Déjà connecté...
         if ($this->isGranted('ROLE_USER')) {
             return $this->redirectToRoute('home_page');
         }
 
+        $session = $request->getSession();
+        $maxAttempts = 5;
+        $lockoutTime = 2 * 60;
+
+        $blockedUntil = $session->get('login_blocked_until');
+        $isBlocked = $blockedUntil && time() < $blockedUntil;
+
+        $remainingTime = 0;
+        if ($isBlocked) {
+            $remainingTime = $blockedUntil - time();
+        }
+
+        if ($blockedUntil && time() >= $blockedUntil) {
+            $session->remove('login_blocked_until');
+            $session->remove('login_attempts');
+            $isBlocked = false;
+        }
+
         $lastUsername = $authenticationUtils->getLastUsername();
+        $error = $authenticationUtils->getLastAuthenticationError();
+
+        if ($error && !$isBlocked) {
+            $attempts = $session->get('login_attempts', 0) + 1;
+            $session->set('login_attempts', $attempts);
+
+            if ($attempts >= $maxAttempts) {
+                $session->set('login_blocked_until', time() + $lockoutTime);
+                $isBlocked = true;
+                $remainingTime = $lockoutTime;
+            }
+        }
+
         return $this->render('utilisateur/connexion.html.twig', [
-            'lastUsername' => $lastUsername
+            'lastUsername' => $lastUsername,
+            'error' => $error,
+            'isBlocked' => $isBlocked,
+            'remainingTime' => $remainingTime,
+            'attempts' => $session->get('login_attempts', 0),
+            'maxAttempts' => $maxAttempts
         ]);
     }
 

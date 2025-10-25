@@ -215,4 +215,10 @@ a {
   &:hover {
     color: $white;
   }
+
+  /* Styles pour le limiteur de tentatives de connexion */
+  .is-disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
 }

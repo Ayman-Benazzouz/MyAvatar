@@ -8,7 +8,7 @@
             <div class="columns is-centered">
                 <div class="column is-5-tablet is-4-desktop">
 
-                    {# En-tête #}
+
                     <div class="has-text-centered mb-5">
                         <span class="icon is-large">
                             <i class="fas fa-sign-in-alt fa-3x"></i>
@@ -17,9 +17,41 @@
                         <p class="subtitle is-6">Accédez à votre compte Scavatar</p>
                     </div>
 
+                    {# Message de blocage #}
+                    {% if isBlocked %}
+                        <div class="notification is-danger">
+                            <div class="content">
+                                <p class="has-text-weight-bold">
+                                    <span class="icon">
+                                        <i class="fas fa-ban"></i>
+                                    </span>
+                                    Trop de tentatives échouées
+                                </p>
+                                <p class="mt-2">
+                                    Votre accès est temporairement bloqué pour des raisons de sécurité.
+                                    Veuillez réessayer dans <strong>{{ (remainingTime / 60)|round(0, 'ceil') }} minute(s)</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {# Message d'erreur normal #}
+                    {% if error and not isBlocked %}
+                        <div class="notification is-warning">
+                            <div class="content">
+                                <p class="has-text-weight-bold">
+                                    <span class="icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </span>
+                                    Identifiant/ou mot de passe incorrects
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+
                     {# Formulaire dans une box #}
                     <div class="box">
-                        <form action="{{ path('connexion') }}" method="post">
+                        <form action="{{ path('connexion') }}" method="post"{% if isBlocked %} class="form-disabled"{% endif %}>
 
                             {# Champ Login #}
                             <div class="field">
@@ -27,12 +59,13 @@
                                 <div class="control has-icons-left">
                                     <input
                                             id="login"
-                                            class="input"
+                                            class="input{% if isBlocked %} is-static{% endif %}"
                                             type="text"
                                             name="_username"
                                             value="{{ lastUsername }}"
                                             placeholder="Votre pseudo"
                                             required
+                                            {% if isBlocked %} disabled{% endif %}
                                     />
                                     <span class="icon is-small is-left">
                                         <i class="fas fa-user"></i>
@@ -46,11 +79,12 @@
                                 <div class="control has-icons-left">
                                     <input
                                             id="password"
-                                            class="input"
+                                            class="input{% if isBlocked %} is-static{% endif %}"
                                             type="password"
                                             name="_password"
                                             placeholder="••••••••"
                                             required
+                                            {% if isBlocked %} disabled{% endif %}
                                     />
                                     <span class="icon is-small is-left">
                                         <i class="fas fa-lock"></i>
@@ -61,11 +95,21 @@
                             {# Bouton de connexion #}
                             <div class="field">
                                 <div class="control">
-                                    <button type="submit" class="button is-primary is-fullwidth">
+                                    <button
+                                            type="submit"
+                                            class="button is-primary is-fullwidth{% if isBlocked %} is-static{% endif %}"
+                                            {% if isBlocked %} disabled{% endif %}
+                                    >
                                         <span class="icon">
                                             <i class="fas fa-sign-in-alt"></i>
                                         </span>
-                                        <span>Se connecter</span>
+                                        <span>
+                                            {% if isBlocked %}
+                                                Accès bloqué
+                                            {% else %}
+                                                Se connecter
+                                            {% endif %}
+                                        </span>
                                     </button>
                                 </div>
                             </div>
@@ -83,4 +127,5 @@
             </div>
         </div>
     </section>
+
 {% endblock %}
