@@ -82,4 +82,17 @@ class ProfilController extends AbstractController
             'form' => $form
         ]);
     }
+
+    #[Route('/verif-email', name: 'verif_email_profil', methods: ['GET'])]
+    public function verifEmail(Request $request, EntityManagerInterface $em): \Symfony\Component\HttpFoundation\JsonResponse
+    {
+        $email = $request->query->get('email');
+        $currentUser = $this->getUser();
+        
+        // Vérifier si l'email existe ET n'appartient pas à l'utilisateur actuel
+        $existingUser = $em->getRepository(Utilisateur::class)->findOneBy(['adresseEmail' => $email]);
+        $exists = $existingUser !== null && $existingUser->getAdresseEmail() !== $currentUser->getAdresseEmail();
+        
+        return $this->json(['exists' => $exists]);
+    }
 }
