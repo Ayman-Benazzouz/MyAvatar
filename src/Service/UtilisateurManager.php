@@ -49,6 +49,19 @@ class UtilisateurManager implements UtilisateurManagerInterface
         }
     }
 
+    public function supprimerPhotoProfil(Utilisateur $utilisateur): void
+    {
+        $nomPhoto = $utilisateur->getNomPhotoProfil();
+        if ($nomPhoto) {
+            $chemin = $this->dossier_photo_profil . DIRECTORY_SEPARATOR . $nomPhoto;
+            if (file_exists($chemin)) {
+                unlink($chemin);
+            }
+            $utilisateur->setNomPhotoProfil(null);
+        }
+    }
+
+
     /**
      * Réalise toutes les opérations nécessaires avant l'enregistrement en base d'un nouvel utilisateur, après soumissions du formulaire (hachage du mot de passe, sauvegarde de la photo de profil...)
      */

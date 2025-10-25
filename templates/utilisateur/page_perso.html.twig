@@ -4,6 +4,7 @@
 
 {% block js_files %}
     <script defer type="text/javascript" src="{{ asset("js/profileVisibility.js") }}"></script>
+    <script defer type="text/javascript" src="{{ asset("js/profileDelete.js") }}"></script>
 {% endblock %}
 
 {% block page_content %}
@@ -109,6 +110,35 @@
                                 </tr>
                                 </tbody>
                             </table>
+                        </div>
+                    </div>
+
+                    {# Bouton Supprimer mon compte #}
+                    <div class="box mt-5 has-text-centered">
+                        <button id="delete-account-btn" class="button is-danger">
+                            <span class="icon"><i class="fas fa-trash-alt"></i></span>
+                            <span>Supprimer mon compte</span>
+                        </button>
+                    </div>
+
+                    {# Modal pour confirmation #}
+                    <div id="delete-account-modal" class="modal">
+                        <div class="modal-background"></div>
+                        <div class="modal-card">
+                            <header class="modal-card-head has-background-danger">
+                                <p class="modal-card-title has-text-white">Confirmer la suppression</p>
+                                <button class="delete" aria-label="close"></button>
+                            </header>
+                            <section class="modal-card-body">
+                                <p>Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est <strong>irréversible</strong> !</p>
+                            </section>
+                            <footer class="modal-card-foot">
+                                <form method="post" action="{{ path('account_delete_confirmed', {'login': utilisateur.login})}}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete-account') }}">
+                                    <button type="submit" class="button is-danger">Oui, supprimer mon compte</button>
+                                </form>
+                                <button class="button">Annuler</button>
+                            </footer>
                         </div>
                     </div>
 
