@@ -24,8 +24,8 @@ class ProfilController extends AbstractController
         private UtilisateurManagerInterface $utilisateurManager
     ) {}
 
-    #[Route('/edit', name: 'edit_profile', methods: ['GET', 'POST'])]
-    public function editProfile(Request $request): Response
+    #[Route('/modifier', name: 'modifier_profil', methods: ['GET', 'POST'])]
+    public function modifier(Request $request): Response
     {
         /** @var Utilisateur $user */
         $user = $this->getUser();
