@@ -22,7 +22,7 @@
                     {# Carte principale du profil #}
                     {% if not utilisateur.hiddenProfile %}
                         <div class="box has-text-centered">
-                            <figure class="image is-128x128 is-inline-block mb-4">
+                            <figure class="image is-128x128 is-inline-block">
                                 <a href="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}">
                                     <img class="is-rounded avatar-image"
                                          src="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}"
@@ -33,7 +33,8 @@
                     {% endif %}
 
                     {# Actions disponibles #}
-                    <div class="columns is-multiline mt-5">
+                    {# Modification photo #}
+                    <div class="columns is-multiline mt-4">
                         <div class="column is-6">
                             <div class="card">
                                 <div class="card-content">
@@ -59,6 +60,7 @@
                             </div>
                         </div>
 
+                        {# Visibilité du profil #}
                         <div class="column is-6">
                             <div class="card">
                                 <div class="card-content">
@@ -76,9 +78,9 @@
                                     <div class="content mt-3">
                                         <p>Contrôlez la visibilité de votre avatar sur le web.</p>
                                         <button id="toggle-visibility-btn"
-                                           data-login="{{ utilisateur.login }}"
-                                           data-hidden="{{ utilisateur.hiddenProfile ? 'true' : 'false' }}"
-                                           class="button is-info is-fullwidth mt-3">
+                                                data-login="{{ utilisateur.login }}"
+                                                data-hidden="{{ utilisateur.hiddenProfile ? 'true' : 'false' }}"
+                                                class="button is-info is-fullwidth mt-3">
                                             <span class="icon"><i class="fas fa-eye-slash"></i></span>
                                             <span id="visibility-text">
                                                 {% if utilisateur.hiddenProfile %}
@@ -92,6 +94,34 @@
                                 </div>
                             </div>
                         </div>
+
+                        {# Gestion des utilisateurs (si admin) #}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <div class="column is-6">
+                                <div class="card">
+                                    <div class="card-content">
+                                        <div class="media">
+                                            <div class="media-left">
+                                            <span class="icon is-large">
+                                                <i class="fas fa-users-cog fa-2x"></i>
+                                            </span>
+                                            </div>
+                                            <div class="media-content">
+                                                <p class="title is-5 has-text-white">Utilisateurs</p>
+                                                <p class="subtitle is-6 has-text-grey-light">Gérez les utilisateurs</p>
+                                            </div>
+                                        </div>
+                                    <div class="content mt-3">
+                                        <p>Listez et choisissez les utilisateurs à supprimer.</p>
+                                        <a href="{{ path('admin_users') }}" class="button is-info is-fullwidth mt-3">
+                                            <span class="icon"><i class="fas fa-users-cog"></i></span>
+                                            <span>Gestion des utilisateurs</span>
+                                        </a>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
                     </div>
 
                     {# Informations supplémentaires #}
@@ -130,10 +160,12 @@
                                 <button class="delete" aria-label="close"></button>
                             </header>
                             <section class="modal-card-body">
-                                <p>Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est <strong>irréversible</strong> !</p>
+                                <p>Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est <strong>irréversible</strong>
+                                    !</p>
                             </section>
                             <footer class="modal-card-foot">
-                                <form method="post" action="{{ path('account_delete_confirmed', {'login': utilisateur.login})}}">
+                                <form method="post"
+                                      action="{{ path('account_delete_confirmed', {'login': utilisateur.login}) }}">
                                     <input type="hidden" name="_token" value="{{ csrf_token('delete-account') }}">
                                     <button type="submit" class="button is-danger">Oui, supprimer mon compte</button>
                                 </form>
