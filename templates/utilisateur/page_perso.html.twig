@@ -4,6 +4,7 @@
 
 {% block js_files %}
     <script defer type="text/javascript" src="{{ asset("js/profileVisibility.js") }}"></script>
+    <script defer type="text/javascript" src="{{ asset("js/profileDelete.js") }}"></script>
 {% endblock %}
 
 {% block page_content %}
@@ -111,6 +112,15 @@
                             </table>
                         </div>
                     </div>
+
+                    {# Bouton Supprimer mon compte #}
+                    <div class="box mt-5 has-text-centered">
+                        <button id="delete-account-btn" class="button is-danger">
+                            <span class="icon"><i class="fas fa-trash-alt"></i></span>
+                            <span>Supprimer mon compte</span>
+                        </button>
+                    </div>
+
 
                 </div>
             </div>
