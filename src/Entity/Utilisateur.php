@@ -23,7 +23,10 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[Assert\NotNull]
     #[Assert\NotBlank]
     #[Assert\Length(min: 4 , minMessage: 'Le login est beaucoup trop court (min:4)' , max: 20 , maxMessage: 'Le login est beaucoup trop long (max:20)')]
-
+    #[Assert\Regex(
+        pattern: "/^[a-zA-Z0-9_-]+$/",
+        message: "Le login ne peut contenir que des lettres, chiffres, tirets et underscores"
+    )]
     #[ORM\Column(length: 180)]
     private ?string $login = null;
 

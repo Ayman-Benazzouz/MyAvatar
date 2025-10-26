@@ -111,7 +111,7 @@ final class UtilisateurController extends AbstractController
             $isBlocked = false;
         }
 
-        $lastUsername = $authenticationUtils->getLastUsername();
+        $lastUsername = strip_tags($authenticationUtils->getLastUsername());
         $error = $authenticationUtils->getLastAuthenticationError();
 
         if ($error && !$isBlocked) {

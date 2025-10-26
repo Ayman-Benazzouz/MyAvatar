@@ -49,7 +49,7 @@
                         <span>Connexion</span>
                     </a>
                 {% else %}
-                    <a href="{{ path('pagePerso', {'login' : app.user.login}) }}" class="navbar-item">
+                    <a href="{{ path('pagePerso', {'login' : app.user.login|striptags}) }}" class="navbar-item">
                         <span class="icon"><i class="fas fa-user-circle"></i></span>
                         <span>Mon compte</span>
                     </a>
