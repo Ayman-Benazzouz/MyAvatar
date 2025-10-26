@@ -8,16 +8,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (loginInput) {
         loginInput.addEventListener('input', async () => {
-            const response = await fetch(`${loginUrl}?login=${encodeURIComponent(loginInput.value)}`);
-            const data = await response.json();
+            const loginValue = loginInput.value;
             let message = document.getElementById('login-msg');
+
             if (!message) {
                 message = document.createElement('span');
                 message.id = 'login-msg';
+                message.className = 'help is-size-6';
                 loginInput.parentNode.appendChild(message);
             }
-            message.textContent = data.exists ? "Login déjà pris !" : "Login disponible";
-            message.style.color = data.exists ? "red" : "green";
+
+            const regex = /^[a-zA-Z0-9_-]+$/;
+
+            if (loginValue.length > 0) {
+                if (loginValue.length < 4) {
+                    message.textContent = "Le login doit faire au moins 4 caractères";
+                    message.style.color = "red";
+                } else if (loginValue.length > 20) {
+                    message.textContent = "Le login ne doit pas dépasser 20 caractères";
+                    message.style.color = "red";
+                } else if (!regex.test(loginValue)) {
+                    message.textContent = "Caractères autorisés : lettres, chiffres, - et _";
+                    message.style.color = "red";
+                } else {
+                    const response = await fetch(`${loginUrl}?login=${encodeURIComponent(loginValue)}`);
+                    const data = await response.json();
+                    message.textContent = data.exists ? "Login déjà pris !" : "Login disponible";
+                    message.style.color = data.exists ? "red" : "green";
+                }
+            } else {
+                message.textContent = "";
+            }
         });
     }
 
