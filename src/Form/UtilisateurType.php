@@ -25,7 +25,14 @@ class UtilisateurType extends AbstractType
             ->add('login', TextType::class, [
                 'attr' => [
                     'minlength' => 4,
-                    'maxlength' => 20
+                    'maxlength' => 20,
+                    'pattern' => '[a-zA-Z0-9_-]+',
+                    'title' => 'Lettres, chiffres, tirets et underscores uniquement'
+                ],
+                'constraints' => [
+                    new Regex(
+                        pattern: "/^[a-zA-Z0-9_-]+$/"
+                    )
                 ]
             ])
             ->add('adresseEmail', EmailType::class)
