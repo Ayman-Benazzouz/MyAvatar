@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>{% block page_title %}{% endblock %}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {{ encore_entry_link_tags('app') }}
+    {% block stylesheets %}{% endblock %}
+    <script defer src="{{ asset('bundles/fosjsrouting/js/router.min.js') }}"></script>
+    <script defer src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+    {% block js_files %}{% endblock %}
+</head>
+
+<body>
+{# --- NAVIGATION PRINCIPALE --- #}
+<nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="container">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="{{ path('home_page') }}">
+                <span class="title is-4 has-text-white">Scavatar</span>
+            </a>
+
+            {# Burger menu mobile #}
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="navbarMenu" class="navbar-menu">
+            <div class="navbar-end">
+                <a href="{{ path('home_page') }}" class="navbar-item">
+                    <span class="icon"><i class="fas fa-home"></i></span>
+                    <span>Accueil</span>
+                </a>
+                {% if not is_granted('ROLE_USER') %}
+                    <a href="{{ path('inscription') }}" class="navbar-item">
+                        <span class="icon"><i class="fas fa-user-plus"></i></span>
+                        <span>Inscription</span>
+                    </a>
+                    <a href="{{ path('connexion') }}" class="navbar-item">
+                        <span class="icon"><i class="fas fa-sign-in-alt"></i></span>
+                        <span>Connexion</span>
+                    </a>
+                {% else %}
+                    <a href="{{ path('pagePerso', {'login' : app.user.login|striptags}) }}" class="navbar-item">
+                        <span class="icon"><i class="fas fa-user-circle"></i></span>
+                        <span>Mon compte</span>
+                    </a>
+                    <div class="navbar-item">
+                        <form method="post" action="{{ path('_logout_main') }}">
+                            <button class="button is-light">
+                                <span class="icon"><i class="fas fa-sign-out-alt"></i></span>
+                                <span>Déconnexion</span>
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+{# --- MESSAGES FLASH --- #}
+<div class="container mt-4">
+    {% for successFlashMsg in app.flashes('success') %}
+        <div class="notification is-success is-flex is-align-items-center">
+            <button class="delete"></button>
+            <span class="icon"><i class="fas fa-check-circle"></i></span>
+            <span class="ml-2">{{ successFlashMsg }}</span>
+        </div>
+    {% endfor %}
+
+    {% for errorFlashMsg in app.flashes('error') %}
+        <div class="notification is-danger is-flex is-align-items-center">
+            <button class="delete"></button>
+            <span class="icon"><i class="fas fa-exclamation-circle"></i></span>
+            <span class="ml-2">{{ errorFlashMsg }}</span>
+        </div>
+    {% endfor %}
+</div>
+
+{# --- CONTENU PRINCIPAL --- #}
+<main>
+    {% block page_content %}{% endblock %}
+</main>
+
+{# --- FOOTER --- #}
+<footer class="footer mt-6">
+    <div class="content has-text-centered">
+        <p>
+            <strong class="has-text-light">Scavatar</strong> — Votre service de gestion d'avatars moderne et universel.
+        </p>
+    </div>
+</footer>
+
+{% block javascripts %}
+    {{ encore_entry_script_tags('app') }}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Gestion du burger menu
+            const burgers = Array.from(document.querySelectorAll('.navbar-burger'));
+            burgers.forEach(el => {
+                el.addEventListener('click', () => {
+                    const target = document.getElementById(el.dataset.target);
+                    el.classList.toggle('is-active');
+                    target.classList.toggle('is-active');
+                });
+            });
+
+            // Fermeture des notifications
+            document.querySelectorAll('.notification .delete').forEach(button => {
+                button.addEventListener('click', () => {
+                    button.parentElement.remove();
+                });
+            });
+        });
+    </script>
+{% endblock %}
+</body>
+</html>

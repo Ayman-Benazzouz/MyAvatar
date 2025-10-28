@@ -1,0 +1,211 @@
+{% extends 'base.html.twig' %}
+
+{% block page_title %}Page de {{ utilisateur.login }}{% endblock %}
+
+{% block js_files %}
+    <script defer type="text/javascript" src="{{ asset("js/profileVisibility.js") }}"></script>
+    <script defer type="text/javascript" src="{{ asset("js/profileDelete.js") }}"></script>
+{% endblock %}
+
+{% block page_content %}
+    <section class="section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-8">
+
+                    {# En-tête avec titre #}
+                    <div class="has-text-centered mb-6">
+                        <h1 class="title is-2">{{ utilisateur.login }}</h1>
+                        <p class="subtitle is-5">Gestion de votre profil</p>
+                    </div>
+
+                    {# Carte principale du profil #}
+                    <div class="box">
+                        <div class="columns is-vcentered">
+                            <div class="column is-4 has-text-centered">
+                                {% if not utilisateur.hiddenProfile %}
+                                    <figure class="image is-128x128 is-inline-block">
+                                        <a href="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}">
+                                            <img class="is-rounded avatar-image"
+                                                 src="{{ path('showAvatar', {'hash': utilisateur.hashedEmail}) }}"
+                                                 alt="Photo de profil de {{ utilisateur.login }}">
+                                        </a>
+                                    </figure>
+                                {% else %}
+                                    <p class="has-text-grey">Profil masqué</p>
+                                {% endif %}
+                            </div>
+                            <div class="column is-8">
+                                <h2 class="title is-5 mb-4">Informations du compte</h2>
+                                <div class="content">
+                                    <table class="table is-fullwidth">
+                                        <tbody>
+                                        <tr>
+                                            <td><strong class="has-text-light">Nom d'utilisateur</strong></td>
+                                            <td>{{ utilisateur.login }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong class="has-text-light">Adresse email</strong></td>
+                                            <td>{{ utilisateur.adresseEmail }}</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Actions disponibles #}
+                    <div class="columns is-multiline mt-4">
+
+                        {# Visibilité du profil #}
+                        <div class="column is-6">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="media">
+                                        <div class="media-left">
+                                            <span class="icon is-large">
+                                                <i class="fas fa-user-shield fa-2x"></i>
+                                            </span>
+                                        </div>
+                                        <div class="media-content">
+                                            <p class="title is-5 has-text-white">Visibilité</p>
+                                            <p class="subtitle is-6 has-text-grey-light">Gérez votre confidentialité</p>
+                                        </div>
+                                    </div>
+                                    <div class="content mt-3">
+                                        <p>Contrôlez la visibilité de votre avatar sur le web.</p>
+                                        <button id="toggle-visibility-btn"
+                                                data-login="{{ utilisateur.login }}"
+                                                data-hidden="{{ utilisateur.hiddenProfile ? 'true' : 'false' }}"
+                                                class="button is-info is-fullwidth mt-3">
+                                            <span class="icon"><i
+                                                        class="{{ utilisateur.hiddenProfile ? 'fas fa-eye-slash' : 'fas fa-eye' }}"></i></span>
+                                            <span id="visibility-text">
+                                                {% if utilisateur.hiddenProfile %}
+                                                    Profil masqué
+                                                {% else %}
+                                                    Profil visible
+                                                {% endif %}
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Modification profil #}
+                        <div class="column is-6">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="media">
+                                        <div class="media-left">
+                                            <span class="icon is-large">
+                                                <i class="fas fa-user-edit fa-2x"></i>
+                                            </span>
+                                        </div>
+                                        <div class="media-content">
+                                            <p class="title is-5 has-text-white">Modifier le profil</p>
+                                            <p class="subtitle is-6 has-text-grey-light">Gérez vos informations</p>
+                                        </div>
+                                    </div>
+                                    <div class="content mt-3">
+                                        <p>Modifiez votre mot de passe et votre adresse email.</p>
+                                        <a href="{{ path('modifier_profil') }}"
+                                           class="button is-info is-fullwidth mt-3">
+                                            <span class="icon"><i class="fas fa-edit"></i></span>
+                                            <span>Modifier le profil</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Gestion des utilisateurs (si admin) #}
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <div class="column is-12">
+                                <div class="card">
+                                    <div class="card-content">
+                                        <div class="media">
+                                            <div class="media-left">
+                                            <span class="icon is-large">
+                                                <i class="fas fa-users-cog fa-2x"></i>
+                                            </span>
+                                            </div>
+                                            <div class="media-content">
+                                                <p class="title is-5 has-text-white">Utilisateurs</p>
+                                                <p class="subtitle is-6 has-text-grey-light">Gérez les utilisateurs</p>
+                                            </div>
+                                        </div>
+                                        <div class="content mt-3">
+                                            <p>Listez et choisissez les utilisateurs à supprimer.</p>
+                                            <a href="{{ path('admin_users') }}"
+                                               class="button is-info is-fullwidth mt-3">
+                                                <span class="icon"><i class="fas fa-users-cog"></i></span>
+                                                <span>Gestion des utilisateurs</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        {# Supprimer compte #}
+                        <div class="column is-12">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="media">
+                                        <div class="media-left">
+                                    <span class="icon is-large">
+                                        <i class="fas fa-user-slash fa-2x"></i>
+                                    </span>
+                                        </div>
+                                        <div class="media-content">
+                                            <p class="title is-5 has-text-white">Suppression du compte</p>
+                                            <p class="subtitle is-6 has-text-grey-light">Supprimez définitivement votre
+                                                compte</p>
+                                        </div>
+                                    </div>
+                                    <div class="content mt-3">
+                                        <p>Cette action est irréversible. Votre compte et toutes vos données seront
+                                            supprimés définitivement.</p>
+
+                                        <button id="delete-account-btn" class="button is-danger is-fullwidth mt-3">
+                                            <span class="icon"><i class="fas fa-trash-alt"></i></span>
+                                            <span>Supprimer mon compte</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    {# Modal pour confirmation #}
+                    <div id="delete-account-modal" class="modal">
+                        <div class="modal-background"></div>
+                        <div class="modal-card">
+                            <header class="modal-card-head has-background-danger">
+                                <p class="modal-card-title has-text-white">Confirmer la suppression</p>
+                                <button class="delete" aria-label="close"></button>
+                            </header>
+                            <section class="modal-card-body">
+                                <p>Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est <strong>irréversible</strong>
+                                    !</p>
+                            </section>
+                            <footer class="modal-card-foot">
+                                <form method="post"
+                                      action="{{ path('account_delete_confirmed', {'login': utilisateur.login}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete-account') }}">
+                                    <button type="submit" class="button is-danger">Oui, supprimer mon compte</button>
+                                </form>
+                                <button class="button">Annuler</button>
+                            </footer>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
