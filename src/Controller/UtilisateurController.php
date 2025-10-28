@@ -154,6 +154,7 @@ final class UtilisateurController extends AbstractController
     }
 
     #[Route('/utilisateurs/{login}/delete', name: 'account_delete_confirmed', methods: ['POST'])]
+    #[IsGranted(attribute: new Expression("is_granted('ROLE_ADMIN') or (is_granted('ROLE_USER') and user.getLogin() == subject.getLogin())"), subject: 'utilisateur')]
     #[IsGranted("ROLE_USER")]
     public function deleteAccount(Utilisateur $utilisateur, UtilisateurManagerInterface $utilisateurManager, EntityManagerInterface $em, Request $request, TokenStorageInterface $tokenStorage, SessionInterface $session): Response
     {
