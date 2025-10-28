@@ -54,7 +54,7 @@
                                 <i class="fas {{ step.icon }} fa-2x"></i>
                             </span>
                             <h3 class="title is-5">{{ step.title }}</h3>
-                            <p class="has-text-grey-light mt-3">{{ step.desc }}</p>
+                            <p class="has-text-grey-light mt-2">{{ step.desc }}</p>
                         </div>
                     </div>
                 {% endfor %}
@@ -69,16 +69,16 @@
         <div class="container">
             <h2 class="title is-3 has-text-centered mb-6">Pourquoi choisir Scavatar ?</h2>
 
-            {% set features = [
-                {'icon': 'fa-lock', 'title': 'Sécurisé et privé', 'text': 'Vos données sont protégées et vous gardez le contrôle total.'},
-                {'icon': 'fa-bolt', 'title': 'Simple et rapide', 'text': 'Changez votre photo une seule fois, elle se met à jour partout.'},
-                {'icon': 'fa-check-circle', 'title': 'Gratuit et ouvert', 'text': 'Utilisation libre, sans abonnement ni publicité.'}
-            ] %}
-
             <div class="columns is-centered is-variable is-6">
+                {% set features = [
+                    {'icon': 'fa-lock', 'title': 'Sécurisé et privé', 'text': 'Vos données sont protégées et vous gardez le contrôle total.'},
+                    {'icon': 'fa-bolt', 'title': 'Simple et rapide', 'text': 'Changez votre photo une seule fois, elle se met à jour partout.'},
+                    {'icon': 'fa-check-circle', 'title': 'Gratuit et ouvert', 'text': 'Utilisation libre, sans abonnement ni publicité.'}
+                ] %}
+
                 {% for feature in features %}
                     <div class="column is-4">
-                        <div class="box p-5 has-text-centered">
+                        <div class="card p-5 has-text-centered">
                             <span class="icon is-large mb-4">
                                 <i class="fas {{ feature.icon }} fa-2x"></i>
                             </span>
