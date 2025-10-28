@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block page_title %}Gestion des utilisateurs{% endblock %}
+
+{% block page_content %}
+<div class="container mt-6">
+    <div class="columns is-centered">
+        <div class="column is-10">
+            <div class="box">
+                <h1 class="title is-2 has-text-centered mb-6">Gestion des utilisateurs</h1>
+                
+                <div class="table-container">
+                    <table class="table is-fullwidth is-striped is-hoverable">
+                        <thead>
+                            <tr>
+                                <th>Login</th>
+                                <th>Email</th>
+                                <th>Rôle</th>
+                                <th>Profil masqué</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ user.login }}</strong>
+                                    </td>
+                                    <td>{{ user.adresseEmail }}</td>
+                                    <td>
+                                        {% if 'ROLE_ADMIN' in user.roles %}
+                                            <span class="tag is-danger">Administrateur</span>
+                                        {% else %}
+                                            <span class="tag is-info">Utilisateur</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if user.hiddenProfile %}
+                                            <span class="tag is-warning">Oui</span>
+                                        {% else %}
+                                            <span class="tag is-success">Non</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if 'ROLE_ADMIN' not in user.roles and user.id != app.user.id %}
+                                            <form method="post" action="{{ path('admin_delete_user', {'id': user.id}) }}" 
+                                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')">
+                                                <button type="submit" class="button is-danger is-small">
+                                                    <span class="icon">
+                                                        <i class="fas fa-trash"></i>
+                                                    </span>
+                                                    <span>Supprimer</span>
+                                                </button>
+                                            </form>
+                                        {% else %}
+                                            <span class="has-text-grey">-</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="has-text-centered mt-5">
+                    <a href="{{ path('pagePerso', {'login': app.user.login}) }}" class="button is-primary">
+                        <span class="icon">
+                            <i class="fas fa-arrow-left"></i>
+                        </span>
+                        <span>Retour à mon profil</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

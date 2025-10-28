@@ -1,0 +1,131 @@
+{% extends "base.html.twig" %}
+
+{% block page_title %}Connexion{% endblock %}
+
+{% block page_content %}
+    <section class="section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-5-tablet is-4-desktop">
+
+
+                    <div class="has-text-centered mb-5">
+                        <span class="icon is-large">
+                            <i class="fas fa-sign-in-alt fa-3x"></i>
+                        </span>
+                        <h1 class="title is-3 mt-3">Connexion</h1>
+                        <p class="subtitle is-6">Accédez à votre compte Scavatar</p>
+                    </div>
+
+                    {# Message de blocage #}
+                    {% if isBlocked %}
+                        <div class="notification is-danger">
+                            <div class="content">
+                                <p class="has-text-weight-bold">
+                                    <span class="icon">
+                                        <i class="fas fa-ban"></i>
+                                    </span>
+                                    Trop de tentatives échouées
+                                </p>
+                                <p class="mt-2">
+                                    Votre accès est temporairement bloqué pour des raisons de sécurité.
+                                    Veuillez réessayer dans <strong>{{ (remainingTime / 60)|round(0, 'ceil') }} minute(s)</strong>.
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {# Message d'erreur normal #}
+                    {% if error and not isBlocked %}
+                        <div class="notification is-warning">
+                            <div class="content">
+                                <p class="has-text-weight-bold">
+                                    <span class="icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </span>
+                                    Identifiant/ou mot de passe incorrects
+                                </p>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {# Formulaire dans une box #}
+                    <div class="box">
+                        <form action="{{ path('connexion') }}" method="post"{% if isBlocked %} class="form-disabled"{% endif %}>
+
+                            {# Champ Login #}
+                            <div class="field">
+                                <label class="label" for="login">Nom d'utilisateur</label>
+                                <div class="control has-icons-left">
+                                    <input
+                                            id="login"
+                                            class="input{% if isBlocked %} is-static{% endif %}"
+                                            type="text"
+                                            name="_username"
+                                            value="{{ lastUsername }}"
+                                            placeholder="Votre pseudo"
+                                            required
+                                            {% if isBlocked %} disabled{% endif %}
+                                    />
+                                    <span class="icon is-small is-left">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            {# Champ Mot de passe #}
+                            <div class="field">
+                                <label class="label" for="password">Mot de passe</label>
+                                <div class="control has-icons-left">
+                                    <input
+                                            id="password"
+                                            class="input{% if isBlocked %} is-static{% endif %}"
+                                            type="password"
+                                            name="_password"
+                                            placeholder="••••••••"
+                                            required
+                                            {% if isBlocked %} disabled{% endif %}
+                                    />
+                                    <span class="icon is-small is-left">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            {# Bouton de connexion #}
+                            <div class="field">
+                                <div class="control">
+                                    <button
+                                            type="submit"
+                                            class="button is-primary is-fullwidth{% if isBlocked %} is-static{% endif %}"
+                                            {% if isBlocked %} disabled{% endif %}
+                                    >
+                                        <span class="icon">
+                                            <i class="fas fa-sign-in-alt"></i>
+                                        </span>
+                                        <span>
+                                            {% if isBlocked %}
+                                                Accès bloqué
+                                            {% else %}
+                                                Se connecter
+                                            {% endif %}
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                        </form>
+                    </div>
+
+                    {# Lien vers l'inscription #}
+                    <div class="has-text-centered mt-4">
+                        <p>Vous n'avez pas encore de compte ? <a href="{{ path('inscription') }}" class="has-text-light">S'inscrire</a></p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
